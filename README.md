@@ -93,13 +93,13 @@ Org Design & Workforce Insights/
 
 ## Deploy to Streamlit Community Cloud (Free)
 
-1. Push this repo to **GitHub** (public or private).
+1. Push this repo to **GitHub** (public or private). Make sure `data/employees.csv` is committed — it is fully synthetic (no PII), so it is safe to publish.
 2. Go to [share.streamlit.io](https://share.streamlit.io) → **New app**.
 3. Connect your GitHub account → select this repo → branch `main` → main file `app.py`.
-4. Click **Deploy**. It installs `requirements.txt`, runs `generate_data.py` at build time, then serves `app.py`.
+4. Click **Deploy**. It installs `requirements.txt`, then serves `app.py`.
 5. Share the public URL on your portfolio / LinkedIn.
 
-> **Note**: The data generation happens at deploy time (cached). Re-deploy to regenerate with same seed.
+> **Self-healing**: if `data/employees.csv` is missing, `app.py` automatically regenerates it by importing `generate_data.py` on first load (seeded, so the data is always identical).
 
 ---
 

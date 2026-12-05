@@ -33,6 +33,12 @@ IC_LEVELS = {"Senior IC", "Mid IC", "Junior IC"}
 
 @st.cache_data
 def load_data() -> pd.DataFrame:
+    # Self-heal: regenerate the synthetic dataset if the CSV is missing
+    # (e.g., fresh clone without running generate_data.py first).
+    if not DATA_PATH.exists():
+        import generate_data
+        generate_data.main()
+
     df = pd.read_csv(DATA_PATH, parse_dates=["hire_date"])
     df["layer"] = df["level"].map(
         {lvl: i + 1 for i, lvl in enumerate(LEVEL_ORDER)})
